@@ -104,6 +104,8 @@ await runBars({
           entryPrice = BigInt(f.price);
           entryIndex = idx;
           peak = close ?? 0n;
+          // Count only a filled buy: a rejected order must not consume the
+          // first-trade-of-the-day slot for the dip/momentum/late entries.
           tradesStarted += 1;
         }
       } else if (f.client_id === pendingSellId) {
