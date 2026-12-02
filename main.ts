@@ -104,6 +104,7 @@ await runBars({
           entryPrice = BigInt(f.price);
           entryIndex = idx;
           peak = close ?? 0n;
+          tradesStarted += 1;
         }
       } else if (f.client_id === pendingSellId) {
         pendingSellId = null;
@@ -168,7 +169,6 @@ await runBars({
     const id = `b${orderNo}`;
     pendingBuyId = id;
     pendingBuySeq = state.seq;
-    tradesStarted += 1;
     const order: BuyInput = {
       side: 'buy',
       symbol: SYMBOL,
